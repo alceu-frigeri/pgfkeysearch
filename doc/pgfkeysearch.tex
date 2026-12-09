@@ -5,7 +5,7 @@
 % !TEX program = pdflatex
 % !PDFTeXify ext =  --enable-etex  --restrict-write18
 % !PDFLaTeX ext  =  --enable-etex  --restrict-write18
-% !BIB program = none
+% !BIB program = biber
 %%%==============================================================================
 %% Copyright 2023 by Alceu Frigeri
 %%
@@ -20,7 +20,7 @@
 %%
 %% The Current Maintainer of this work is Alceu Frigeri
 %%
-%% This is version {1.5} {2025/11/06}
+%% This is version {1.5a} {2026/12/09}
 %%
 %% The list of files that compose this work can be found in the README.md file at
 %% https://ctan.org/pkg/pgfkeysearch
@@ -38,18 +38,21 @@
 
 \RequirePackage{pgfkeys}
 
+\RequirePackage[backend=biber]{biblatex}
+\addbibresource{pgfkeysearch.bib}
+
 
 \RequirePackage[hidelinks,hypertexnames=false]{hyperref}
 \begin{document}
 \tstitle{
-  author={Alceu Frigeri\footnote{\tsverb{https://github.com/alceu-frigeri/pgfkeysearch}}},
+  author={Alceu Frigeri\footnote{\tsfmt{\url{https://github.com/alceu-frigeri/pgfkeysearch}}}},
   date={\tsdate},
   title={The pgfkeysearch Package\break A Search Extension for pgfkeys\break Version \PkgInfo{pgfkeysearch}{version}}
   }
   
 \begin{typesetabstract}
 
-The command \tsobj{\pgfkeysvalueof}, unlike \tsobj{\pgfkeys} command, doesn't use the \tsobj[keys]{.unknown} handler or offers the option to search for a key in other paths, and raises an error if the key isn't defined in the given path. 
+The command \tsobj{\pgfkeysvalueof}, unlike \tsobj{\pgfkeys} command (see \citeaspkg*{TIKZPGF:3.1}), doesn't use the \tsobj[keys]{.unknown} handler or offers an option to search for a key in other paths, and raises an error if the key isn't defined in the given path. 
 
 The following commands will recursively search for a key in a collection of paths.
 \end{typesetabstract}
@@ -61,10 +64,10 @@ The default search behaviour assumes that all keys defined by a package or docum
 
 By default, the value stored in a \tsobj[pkg]{pgfkey} key will be recovered, but, with the option \tsobj[option]{key=macro} a macro will be returned, such that, later changes to the searched key (with \tsobj[pkg]{pgfkey}) will be reflected by the recovered macro, the recovered macro will, effectively, be an alias for it.
 
-Lastly, if a key isn't found, the returning macro will always be cleared up (\tsobj[option]{settings=new}), but, with \tsobj[option]{settings=old}, the \tsobj[pkg]{expl3} commands (see \ref{expl-ones}) won't clear up the returning macro (old/original behaviour of this package).
+Lastly, if a key isn't found, the returning macro will always be cleared up (\tsobj[option]{settings=new}), but, with \tsobj[option]{settings=old}, the \citeaspkg{expl3} commands (see \ref{expl-ones}) won't clear up the returning macro (old/original behaviour of this package).
 \begin{describelist*}{keys}
   \describe{root search}{(default: false) If set, the \emph{path root} will also be included in the search, meaning it will look if /\tsobj[marg]{key}, as last resort, is defined.}
-  \describe{key}{(default: \tsobj[option]{value}. Possible values: \tsobj[option,sep=or]{value,macro}. As said, the default behaviour is to recover the value stored in a \tsobj[pkg]{pgfkey}. With \tsobj[option]{key=macro}, a macro ``pointing to'' the \tsobj[pkg]{pgfkey} will be recovered.}
+  \describe{key}{(default: \tsobj[option]{value}). Possible values: \tsobj[option,sep=or]{value,macro}. As said, the default behaviour is to recover the value stored in a \tsobj[pkg]{pgfkey}. With \tsobj[option]{key=macro}, a macro ``pointing to'' the \tsobj[pkg]{pgfkey} will be recovered.}
   \describe{settings}{(default: \tsobj[option]{new}). Possible values: \tsobj[option,sep=or]{old,new}. If set to \tsobj[option]{old}, this will revert to the original \tsobj[pkg]{expl3} behaviour, whereas if the key wasn't found, the returning variable won't be cleared up (no assignment taking place).}
 \end{describelist*}
 \begin{tsremark}
@@ -73,7 +76,7 @@ Lastly, if a key isn't found, the returning macro will always be cleared up (\ts
 
 
 
-\section{User Document Commands}\label{Doc-level}
+\section{Document Commands}\label{Doc-level}
 Those commands are meant to be used at Document level. For packages, one is advised to use the ones defined at \ref{expl-ones}.
 
 \begin{codedescribe}[code,new=2025/05/27]{\pgfkeysearchsettings}
@@ -171,7 +174,7 @@ The branch versions will also execute either \tsobj[marg,sep={or}]{if-found,if-n
 
 
 
-\setnewcodekey{keydemo}{codeprefix={},resultprefix={},texcs2={pgfkeysearchvalueof,pgfkeysearch},keywd3={keyA,keyB,keyC,keyX},emph2={VALkeyA,VALkeyB,VALkeyC,VALkeyX}}
+\newcodekey{keydemo}{codeprefix={},resultprefix={},texcs=[2]{pgfkeysearchvalueof,pgfkeysearch},keywd=[3]{keyA,keyB,keyC,keyX},emph=[2]{VALkeyA,VALkeyB,VALkeyC,VALkeyX}}
 
 
 \subsection{Example}
@@ -262,4 +265,5 @@ If \tsobj[marg]{key} isn't found \tsobj[marg]{tl-var}  will be cleared up (new d
   If \tsobj[option]{key=value}, then the key value will be recovered. Otherwise, if \tsobj[option]{key=macro} then \tsobj[marg]{macro} will  ``point to'' (\tsobj[pkg]{pgfkey}) key.
 \end{tsremark}
 
+\printbibliography
 \end{document} 
